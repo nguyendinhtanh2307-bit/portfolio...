@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nguyễn Đình Tuấn Anh | Portfolio</title>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+    <style>
+    :root {
+        --bg: #0a1224;
+        --card: #121e38;
+        --ink: #e9eef8;
+        --mute: #98a6bf;
+        --line: #22304f;
+        --soft: #0e1830;
+        --acc: #9be564;
+        --dark: #0a1224;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font: 16px/1.7 "Be Vietnam Pro", system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .w {
+        max-width: 1040px;
+        margin: auto;
+        padding: 0 24px;
+        animation: up .8s both;
+    }
+
+    @keyframes up {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+    }
+
+    /* Menu */
+
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        background: #0a1224e6;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+    }
+
+    header .w {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+    }
+
+    .logo {
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    nav a {
+        margin-left: 22px;
+        font-size: 15px;
+        color: var(--mute);
+        transition: .2s;
+    }
+
+    nav a:hover {
+        color: var(--ink);
+    }
+
+    /* Trang chủ */
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 50px;
+        align-items: center;
+        padding: 80px 24px;
+    }
+
+    .tag {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--acc);
+    }
+
+    h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        line-height: 1.12;
+        margin: 12px 0 18px;
+        font-weight: 800;
+    }
+
+    h1 span {
+        color: var(--acc);
+    }
+
+    .hero p {
+        color: var(--mute);
+        font-size: 18px;
+        max-width: 520px;
+        margin-bottom: 28px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 26px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        font-weight: 700;
+        margin: 0 10px 10px 0;
+        transition: .2s;
+    }
+
+    .fill {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: var(--dark);
+    }
+
+    .btn:hover {
+        background: var(--acc);
+        border-color: var(--acc);
+        color: var(--dark);
+        transform: translateY(-3px);
+    }
+
+    .photo {
+        width: min(100%, 320px);
+        justify-self: center;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border-radius: 28px;
+        border: 4px solid var(--acc);
+        box-shadow: 0 16px 44px #9be56433;
+    }
+
+    /* Các mục */
+
+    section {
+        padding: 70px 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .alt {
+        background: var(--soft);
+    }
+
+    h2 {
+        font-size: clamp(26px, 4vw, 36px);
+        margin: 4px 0 26px;
+    }
+
+    .about {
+        display: grid;
+        grid-template-columns: 1.3fr .7fr;
+        gap: 36px;
+    }
+
+    .about p {
+        color: var(--mute);
+        font-size: 17px;
+    }
+
+    .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    .card b {
+        display: block;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: var(--acc);
+    }
+
+    .card p {
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 22px;
+    }
+
+    .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .skill {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+        transition: .3s;
+    }
+
+    .skill:hover {
+        transform: translateY(-4px);
+        border-color: var(--acc);
+    }
+
+    .skill i {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        background: #9be56418;
+        color: var(--acc);
+        font-style: normal;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .skill h3 {
+        font-size: 18px;
+    }
+
+    .skill p {
+        flex: 1;
+        color: var(--mute);
+        font-size: 14px;
+        margin: 2px 0 14px;
+    }
+
+    .bar {
+        height: 6px;
+        border-radius: 9px;
+        background: var(--line);
+        overflow: hidden;
+    }
+
+    .bar b {
+        display: block;
+        height: 100%;
+        width: var(--v);
+        border-radius: 9px;
+        background: linear-gradient(90deg, #4ade80, var(--acc));
+        animation: grow 1.4s both;
+    }
+
+    @keyframes grow {
+        from {
+            width: 0;
+        }
+    }
+
+    .skill small {
+        display: block;
+        margin-top: 8px;
+        color: var(--acc);
+        font-size: 13px;
+    }
+
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 26px;
+    }
+
+    .project {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        transition: .3s;
+    }
+
+    .project:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px #9be56426;
+        border-color: var(--acc);
+    }
+
+    .project img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3/2;
+        object-fit: cover;
+    }
+
+    .project div {
+        padding: 18px 22px 22px;
+    }
+
+    .project h3 {
+        font-size: 20px;
+    }
+
+    .project p {
+        color: var(--mute);
+    }
+
+    .contact {
+        text-align: center;
+    }
+
+    .contact p {
+        color: var(--mute);
+    }
+
+    .mail {
+        display: inline-block;
+        margin: 10px 0 24px;
+        font-size: clamp(18px, 3.4vw, 30px);
+        font-weight: 800;
+        border-bottom: 3px solid var(--acc);
+        word-break: break-all;
+    }
+
+    footer {
+        text-align: center;
+        padding: 26px 15px;
+        color: var(--mute);
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+    }
+
+    /* Điện thoại */
+
+    @media(max-width:760px) {
+        .hero, .about {
+            grid-template-columns: 1fr;
+        }
+        .hero {
+            text-align: center;
+            padding: 48px 24px;
+        }
+        .hero p {
+            margin-inline: auto;
+        }
+        .photo {
+            order: -1;
+            width: 70%;
+        }
+        .logo {
+            display: none;
+        }
+        header .w {
+            justify-content: center;
+        }
+        nav a {
+            margin: 0 9px;
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="w">
+        <a class="logo" href="#top">TUẤN ANH.</a>
+        <nav>
+            <a href="#gioithieu">Giới thiệu</a>
+            <a href="#kynang">Kỹ năng</a>
+            <a href="#duan">Dự án</a>
+            <a href="#lienhe">Liên hệ</a>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+    <div class="w hero">
+        <div>
+            <span class="tag">Portfolio · Đồ án cá nhân</span>
+            <h1>Xin chào, tôi là <span>Nguyễn Đình Tuấn Anh.</span></h1>
+            <p>Sinh viên CNTT yêu thích công nghệ và thiết kế website.</p>
+            <a class="btn fill" href="#duan">Xem dự án</a>
+            <a class="btn" href="#lienhe">Liên hệ với tôi</a>
+        </div>
+        <img class="photo" src="avatar.jpg" alt="Ảnh đại diện Nguyễn Đình Tuấn Anh">
+    </div>
+
+    <section id="gioithieu" class="alt">
+        <div class="w">
+            <span class="tag">01 / About me</span>
+            <h2>Giới thiệu</h2>
+            <div class="about">
+                <p>
+                    Sinh viên năm 2 ngành Công nghệ thông tin, Đại học Vinh (lớp LTW-02).
+                    Tôi thích lập trình, thiết kế website thân thiện, dễ dùng.
+                </p>
+                <div class="card">
+                    <b>ĐỊNH HƯỚNG</b>
+                    <p>Web Developer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kynang">
+        <div class="w">
+            <span class="tag">02 / My skills</span>
+            <h2>Kỹ năng</h2>
+            <div class="skills">
+                <div class="skill">
+                    <i>HTML</i>
+                    <h3>HTML5</h3>
+                    <p>Cấu trúc trang web.</p>
+                    <div class="bar"><b style="--v:80%"></b></div>
+                    <small>Nền tảng vững chắc</small>
+                </div>
+                <div class="skill">
+                    <i>CSS</i>
+                    <h3>CSS3</h3>
+                    <p>Giao diện và hiệu ứng.</p>
+                    <div class="bar"><b style="--v:75%"></b></div>
+                    <small>Đang nâng cao kỹ năng</small>
+                </div>
+                <div class="skill">
+                    <i>JS</i>
+                    <h3>JavaScript</h3>
+                    <p>Tương tác cho trang web.</p>
+                    <div class="bar"><b style="--v:55%"></b></div>
+                    <small>Đang học &amp; thực hành</small>
+                </div>
+                <div class="skill">
+                    <i>C++</i>
+                    <h3>C++</h3>
+                    <p>Lập trình cơ bản.</p>
+                    <div class="bar"><b style="--v:65%"></b></div>
+                    <small>Kiến thức nền</small>
+                </div>
+                <div class="skill">
+                    <i>SQL</i>
+                    <h3>MySQL</h3>
+                    <p>Cơ sở dữ liệu.</p>
+                    <div class="bar"><b style="--v:50%"></b></div>
+                    <small>Đang thực hành</small>
+                </div>
+                <div class="skill">
+                    <i>VS</i>
+                    <h3>VS Code</h3>
+                    <p>Viết và sửa code.</p>
+                    <div class="bar"><b style="--v:85%"></b></div>
+                    <small>Dùng hằng ngày</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="duan" class="alt">
+        <div class="w">
+            <span class="tag">03 / Projects</span>
+            <h2>Dự án cá nhân</h2>
+            <div class="projects">
+                <a class="project" href="#top">
+                    <img src="duan-dacanhan.jpg" alt="Ảnh chụp trang portfolio cá nhân">
+                    <div>
+                        <h3>Portfolio cá nhân</h3>
+                        <p>Website giới thiệu bản thân.</p>
+                    </div>
+                </a>
+                <a class="project" href="#top">
+                    <img src="duan-thethao.jpg" alt="Áo bóng đá thể thao">
+                    <div>
+                        <h3>Website đồ thể thao</h3>
+                        <p>Trang web bán đồ thể thao.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="lienhe" class="contact">
+        <div class="w">
+            <span class="tag">04 / Liên hệ</span>
+            <h2>Cùng trò chuyện nhé!</h2>
+            <p>Gửi email cho tôi:</p>
+            <a class="mail"
+               href="mailto:nguyendinht.anh2307@gmail.com">
+                nguyendinht.anh2307@gmail.com
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 Nguyễn Đình Tuấn Anh | Sinh viên CNTT, Đại học Vinh</footer>
+
+</body>
+</html>
